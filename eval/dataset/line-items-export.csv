@@ -1,0 +1,21 @@
+Inv #,Date,Supplier,Customer,Currency,Description,Qty,Unit Price,Line Total,Subtotal,Tax,Total
+NW-2024-1034,2024-03-28,Beta Supplies Co.,Globex Corporation,USD,Office chair,9,229.58,2066.22,7870.32,393.52,8263.84
+,,,,,Software licence (annual),9,622.73,5604.57,7870.32,393.52,8263.84
+,,,,,Printer paper A4 (box),9,22.17,199.53,7870.32,393.52,8263.84
+BS-2025-1035,2025-01-23,BlueSky Cloud Services Inc.,Wayne Enterprises,USD,Technical support hours,1,97.26,97.26,3262.26,652.45,3914.71
+,,,,,Cloud hosting (monthly),6,402.94,2417.64,3262.26,652.45,3914.71
+,,,,,Data backup service,4,52.63,210.52,3262.26,652.45,3914.71
+,,,,,Laptop stand,6,28.60,171.60,3262.26,652.45,3914.71
+,,,,,Office chair,4,91.31,365.24,3262.26,652.45,3914.71
+ORN-2024-1036,2024-12-26,Greenleaf Stationers,Initech LLC,GBP,Courier delivery,9,19.52,175.68,4515.41,0.00,4515.41
+,,,,,Network switch 24-port,4,136.15,544.60,4515.41,0.00,4515.41
+,,,,,Consulting day rate,1,935.49,935.49,4515.41,0.00,4515.41
+,,,,,Cloud hosting (monthly),9,314.96,2834.64,4515.41,0.00,4515.41
+DMB-2025-1037,2025-06-19,Greenleaf Stationers,Globex Corporation,USD,Cloud hosting (monthly),3,297.48,892.44,5275.17,527.52,5802.69
+,,,,,Software licence (annual),7,529.12,3703.84,5275.17,527.52,5802.69
+,,,,,Data backup service,8,57.76,462.08,5275.17,527.52,5802.69
+,,,,,Technical support hours,3,72.27,216.81,5275.17,527.52,5802.69
+ORN-2024-1038,2025-08-14,Vertex IT Consulting Ltd,Initech LLC,USD,Software licence (annual),3,351.85,1055.55,2051.22,0.00,2051.22
+,,,,,Cloud hosting (monthly),1,179.39,179.39,2051.22,0.00,2051.22
+,,,,,Courier delivery,10,38.80,388.00,2051.22,0.00,2051.22
+,,,,,Technical support hours,4,107.07,428.28,2051.22,0.00,2051.22

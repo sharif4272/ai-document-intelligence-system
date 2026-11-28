@@ -1,0 +1,4 @@
+Invoice No,Invoice Date,Supplier,Customer,Currency,Subtotal,Tax,Total
+INV-1001,2024-03-01,Acme Ltd,Globex,USD,100.00,15.00,115.00
+INV-1002,2024-03-05,Beta Supplies,Globex,USD,200.00,30.00,250.00
+INV-1003,2024-03-09,Acme Ltd,Initech,USD,50.00,7.50,57.50

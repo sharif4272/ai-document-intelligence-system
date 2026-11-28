@@ -1,0 +1,38 @@
+# --- Secrets ---
+application-local.yml
+.env
+*.env
+
+# --- Java / Maven ---
+backend/target/
+*.class
+*.log
+
+# --- Runtime data (uploaded files) ---
+backend/data/
+eval/output/
+
+# --- OCR language models ---
+# eng.traineddata (fast model, ~4 MB) is committed so the project runs after cloning.
+# Other / larger models stay local.
+backend/tessdata/*.traineddata
+!backend/tessdata/eng.traineddata
+
+# --- Node / Next.js ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*
+!frontend/.env.example
+*.tsbuildinfo
+
+# --- Local tools ---
+.claude/
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+

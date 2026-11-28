@@ -1,0 +1,104 @@
+# =====================================================================
+#  Document Intelligence – main configuration
+#  Secrets are NEVER written here. They come from environment variables
+#  (DB_PASSWORD, OPENAI_API_KEY, APP_API_KEY) or from the git-ignored
+#  application-local.yml (see application-local.example.yml).
+# =====================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: document-intelligence
+
+  # ---- PostgreSQL ----
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/docintel}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 20
+
+  # Schema is owned by Flyway (src/main/resources/db/migration), not Hibernate.
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+  # ---- Uploads (large scanned PDFs can be big) ----
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 1GB
+
+  threads:
+    virtual:
+      enabled: true   # Java 21 virtual threads for request handling
+
+app:
+  storage:
+    directory: ${STORAGE_DIR:./data/uploads}
+    max-file-size-bytes: 209715200   # 200 MB
+
+  ocr:
+    tessdata-path: ${TESSDATA_PATH:./tessdata}
+    language: eng
+    dpi: 300
+    max-parallel: 4
+    min-text-chars: 30
+    retry-below-confidence: 70
+    page-seg-mode: 4                  # keeps invoice table rows together (see AppProperties.Ocr)
+
+  llm:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    chat-model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+    temperature: 0
+    embedding-model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    embedding-dimensions: 1536        # must match vector(1536) in the database
+    max-concurrency: 4
+    max-retries: 4
+    timeout: 90s
+    max-input-chars: 24000            # long invoices are truncated to protect cost/latency
+
+  jobs:
+    worker-concurrency: 3
+    max-attempts: 3
+    poll-interval: PT1S              # ISO-8601 duration (also read by @Scheduled)
+    stale-after: 20m
+    base-backoff: 10s
+    recover-on-startup: true          # re-queue jobs interrupted by a restart (single instance)
+
+  security:
+    api-key: ${APP_API_KEY:}          # empty = no auth (local dev only)
+    allowed-origins:
+      - http://localhost:3000
+
+  validation:
+    absolute-tolerance: 0.02
+    relative-tolerance: 0.001
+    low-confidence: 0.7
+
+# ---- Swagger / OpenAPI ----
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.docintel: INFO
+    org.apache.pdfbox: WARN
+    org.apache.fontbox: ERROR

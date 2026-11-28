@@ -1,0 +1,17 @@
+# Copy this file to application-local.yml (same folder) and fill in your values.
+# application-local.yml is git-ignored, so your secrets never reach GitHub.
+# Run with the "local" profile:  mvn spring-boot:run -Dspring-boot.run.profiles=local
+# (IntelliJ: Run Configuration -> Active profiles: local)
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/docintel
+    username: postgres
+    password: Aa@12345
+
+app:
+  llm:
+    api-key:
+  ocr:
+    # Absolute path is safest on Windows, e.g. C:/Users/ASUS/.../backend/tessdata
+    tessdata-path: ./tessdata
